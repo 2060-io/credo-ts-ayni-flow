@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/2060-io/credo-ts-ayni-flow/compare/vs-agent-plugin-ayni-flow@v0.4.0...vs-agent-plugin-ayni-flow@v0.5.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **vs-agent-plugin:** the plugin needs a VS Agent whose loader hands over a context object. On an earlier loader the factory throws and the agent refuses to start.
+
+### Features
+
+* **vs-agent-plugin:** createVsAgentPlugin takes the context object of the VS Agent plugin loader ([a116b80](https://github.com/2060-io/credo-ts-ayni-flow/commit/a116b80b4e5da416c6dd33e732d8c0cb8549ce5b))
+
 ## [0.4.0](https://github.com/2060-io/credo-ts-ayni-flow/compare/vs-agent-plugin-ayni-flow@v0.3.2...vs-agent-plugin-ayni-flow@v0.4.0) (2026-11-25)
 
 
