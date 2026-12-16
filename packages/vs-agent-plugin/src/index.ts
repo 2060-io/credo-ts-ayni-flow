@@ -1,5 +1,6 @@
 export type { AyniFlowEventType } from './events/ayniFlowEvents.js'
 export { AYNI_FLOW_EVENT, ayniFlowEvents } from './events/ayniFlowEvents.js'
+export type { AyniFlowPluginContext } from './nestjs/AyniFlowPlugin.js'
 export { AYNI_FLOW_ENV, AYNI_FLOW_PLUGIN_NAME, AyniFlowPlugin, createVsAgentPlugin } from './nestjs/AyniFlowPlugin.js'
 export { AYNI_FLOW_DIDCOMM_MODULES } from './nestjs/didcommModules.js'
 export * from './nestjs/dto/index.js'

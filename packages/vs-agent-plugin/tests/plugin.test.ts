@@ -83,10 +83,12 @@ describe('plugin shape', () => {
 
   it('reads its options from the environment and refuses bad values', () => {
     const plugin = createVsAgentPlugin({
-      AYNI_FLOW_SIDE: 'service',
-      AYNI_FLOW_SUPPORTED_KINDS: 'session-grant, reissue',
-      AYNI_FLOW_MAX_PENDING: '4',
-      AYNI_FLOW_EXPIRY_CHECK_MS: '0',
+      env: {
+        AYNI_FLOW_SIDE: 'service',
+        AYNI_FLOW_SUPPORTED_KINDS: 'session-grant, reissue',
+        AYNI_FLOW_MAX_PENDING: '4',
+        AYNI_FLOW_EXPIRY_CHECK_MS: '0',
+      },
     })
     const ayniFlow = plugin.credoPlugin!.modules.ayniFlow as ReturnType<
       typeof setupAyniFlowProtocols
@@ -94,8 +96,8 @@ describe('plugin shape', () => {
     expect(ayniFlow.config.supportedKinds).toEqual(['session-grant', 'reissue'])
     expect(ayniFlow.config.maxPendingFlows).toBe(4)
     expect(ayniFlow.config.expiryCheckIntervalMs).toBe(0)
-    expect(() => createVsAgentPlugin({ AYNI_FLOW_SIDE: 'wallet' })).toThrow(/service/)
-    expect(() => createVsAgentPlugin({ AYNI_FLOW_MAX_PENDING: 'ten' })).toThrow(/integer/)
+    expect(() => createVsAgentPlugin({ env: { AYNI_FLOW_SIDE: 'wallet' } })).toThrow(/service/)
+    expect(() => createVsAgentPlugin({ env: { AYNI_FLOW_MAX_PENDING: 'ten' } })).toThrow(/integer/)
   })
 })
 

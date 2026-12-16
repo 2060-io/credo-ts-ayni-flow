@@ -47,7 +47,7 @@ export const AyniFlowPlugin = (options: AyniFlowPluginOptions = {}): VsAgentNest
   },
 })
 
-/** Environment variables the generic plugin loader hands to `createVsAgentPlugin`. */
+/** Environment variables `createVsAgentPlugin` reads from the `env` of the context the plugin loader hands it. */
 export const AYNI_FLOW_ENV = {
   /** `service` (default) or `holder` */
   side: 'AYNI_FLOW_SIDE',
@@ -60,10 +60,20 @@ export const AYNI_FLOW_ENV = {
 } as const
 
 /**
- * The factory VS Agent's plugin loader calls for a package named in `VS_AGENT_PLUGIN_PACKAGES`: builds the plugin
- * from the process environment.
+ * What VS Agent's plugin loader hands to `createVsAgentPlugin`: the `VsAgentPluginContext` of
+ * `@verana-labs/vs-agent-sdk`, declared here with the one field the plugin reads, because the SDK version this
+ * workspace builds against does not export the type yet. VS Agent may add fields to the context.
  */
-export function createVsAgentPlugin(env: NodeJS.ProcessEnv = process.env): VsAgentNestPlugin {
+export interface AyniFlowPluginContext {
+  /** the environment of the agent's process */
+  env: NodeJS.ProcessEnv
+}
+
+/**
+ * The factory VS Agent's plugin loader calls for a package named in `VS_AGENT_PLUGIN_PACKAGES`: builds the plugin
+ * from the process environment, which the loader hands over in a context object.
+ */
+export function createVsAgentPlugin({ env }: AyniFlowPluginContext): VsAgentNestPlugin {
   const side = env[AYNI_FLOW_ENV.side]
   if (side !== undefined && side !== 'service' && side !== 'holder') {
     throw new Error(`${AYNI_FLOW_ENV.side} must be 'service' or 'holder', got '${side}'`)

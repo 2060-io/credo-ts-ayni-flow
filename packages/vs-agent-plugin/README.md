@@ -9,9 +9,19 @@ plugin's part of CC-VSA-013 of
 
 ## Install into a VS Agent image
 
+The plugin is an external plugin package of VS Agent: it exports `createVsAgentPlugin({ env })`, which the agent's
+plugin loader calls with a context object. It needs a VS Agent whose loader hands over that object
+([verana-labs/vs-agent#858](https://github.com/verana-labs/vs-agent/pull/858)); on an earlier loader, which hands
+over the environment itself, the agent refuses to start. Install it in the agent's plugin directory, as
+[External plugin packages](https://github.com/verana-labs/vs-agent/blob/main/apps/vs-agent/README.md#external-plugin-packages)
+of the VS Agent README describes:
+
 ```dockerfile
 FROM veranalabs/vs-agent:<version with the plugin loader>
-RUN pnpm add @ayni.org/vs-agent-plugin-ayni-flow@<version>
+
+# package.json names @ayni.org/vs-agent-plugin-ayni-flow at one version, and package-lock.json pins its dependencies
+COPY package.json package-lock.json apps/vs-agent/plugins/
+RUN cd apps/vs-agent/plugins && npm ci --omit=dev --legacy-peer-deps
 ```
 
 ```yaml
