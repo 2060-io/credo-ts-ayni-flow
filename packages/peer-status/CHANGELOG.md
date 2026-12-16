@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/2060-io/credo-ts-ayni-flow/compare/credo-ts-didcomm-peer-status@v0.4.0...credo-ts-didcomm-peer-status@v0.5.0) (2026-12-16)
+
+
+### Miscellaneous Chores
+
+* **credo-ts-didcomm-peer-status:** Synchronize ayni-flow versions
+
 ## [0.4.0](https://github.com/2060-io/credo-ts-ayni-flow/compare/credo-ts-didcomm-peer-status@v0.3.2...credo-ts-didcomm-peer-status@v0.4.0) (2026-11-25)
 
 
